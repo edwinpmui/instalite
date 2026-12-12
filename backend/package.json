@@ -1,0 +1,32 @@
+{
+  "name": "instalite-backend",
+  "version": "1.0.0",
+  "description": "InstaLite REST API, chat and feed ranking",
+  "private": true,
+  "main": "app.js",
+  "type": "module",
+  "scripts": {
+    "start": "node app.js",
+    "create_tables": "node helpers/create_tables.js",
+    "test": "node --test \"tests/unit/*.test.js\""
+  },
+  "license": "ISC",
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.740.0",
+    "@aws-sdk/credential-provider-ini": "3.734.0",
+    "@langchain/core": "^0.3.42",
+    "@langchain/openai": "^0.4.7",
+    "@tensorflow/tfjs-node": "^4.22.0",
+    "@vladmandic/face-api": "^1.7.13",
+    "bcrypt": "^5.0.1",
+    "chromadb": "^1.10.5",
+    "cors": "^2.8.5",
+    "dotenv": "16.4.7",
+    "express": "^4.21.2",
+    "express-session": "^1.18.1",
+    "long": "^5.3.2",
+    "multer": "^1.4.5-lts.2",
+    "mysql2": "^3.12.0",
+    "socket.io": "^4.8.1"
+  }
+}

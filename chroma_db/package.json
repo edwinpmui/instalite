@@ -1,0 +1,21 @@
+{
+  "name": "chroma_db",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "chroma_index": "node --experimental-vm-modules chroma_index_data.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.787.0",
+    "@aws-sdk/credential-provider-ini": "^3.787.0",
+    "@tensorflow/tfjs-node": "^4.22.0",
+    "@vladmandic/face-api": "^1.7.15",
+    "chromadb": "^2.2.1",
+    "dotenv": "^16.5.0",
+    "path": "^0.12.7"
+  }
+}

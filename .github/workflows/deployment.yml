@@ -1,0 +1,39 @@
+name: Deploy to AWS EC2
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v3
+
+      - name: Set up SSH Key
+        env:
+          EC2_SSH_KEY: ${{ secrets.EC2_SSH_KEY }}
+        run: |
+          if [ -z "$EC2_SSH_KEY" ]; then
+            echo "::error::EC2_SSH_KEY repository secret is not set"
+            exit 1
+          fi
+          mkdir -p ~/.ssh
+          (umask 077 && printf '%s\n' "$EC2_SSH_KEY" | tr -d '\r' > ~/.ssh/id_rsa)
+          ssh-keyscan -H ${{ secrets.EC2_HOST }} >> ~/.ssh/known_hosts
+
+      - name: Deploy Code to EC2
+        run: |
+          ssh ubuntu@${{ secrets.EC2_HOST }} << 'EOF'
+            killall screen
+            cd project-instalite-whenisthefinal
+            git pull origin production
+            sed -i 's@http://localhost@http://${{ secrets.EC2_HOST }}@g' env
+            cd frontend
+            sudo docker compose build --no-cache
+            screen -d -m sudo docker compose up
+            sudo docker system prune -af
+          EOF

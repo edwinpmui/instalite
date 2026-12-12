@@ -1,0 +1,121 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: chromadb
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: chromadb
+  template:
+    metadata:
+      labels:
+        app: chromadb
+    spec:
+      containers:
+      - name: chromadb
+        image: edwinmui/final-project-chromadb:latest
+        ports:
+        - containerPort: 8005
+        envFrom:
+        - configMapRef:
+            name: app-env
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: chromadb-svc
+spec:
+  selector:
+    app: chromadb
+  ports:
+  - port: 8005
+    targetPort: 8005
+  type: ClusterIP
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: backend
+  template:
+    metadata:
+      labels:
+        app: backend
+    spec:
+      containers:
+      - name: backend
+        image: edwinmui/final-project-backend:latest
+        ports:
+        - containerPort: 8080
+        - containerPort: 4000
+        envFrom:
+        - configMapRef:
+            name: app-env
+        volumeMounts:
+        - name: feed-rank
+          mountPath: /feed_ranking
+      volumes:
+      - name: feed-rank
+        hostPath:
+          path: /backend/feed_ranking
+          type: Directory
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend-svc
+spec:
+  selector:
+    app: backend
+  ports:
+  - name: http
+    port: 8080
+    targetPort: 8080
+  - name: socket
+    port: 4000
+    targetPort: 4000
+  type: ClusterIP
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: frontend
+  template:
+    metadata:
+      labels:
+        app: frontend
+    spec:
+      containers:
+      - name: frontend
+        image: edwinmui/final-project-frontend:latest
+        ports:
+        - containerPort: 4567
+        envFrom:
+        - configMapRef:
+            name: app-env
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: frontend-svc
+spec:
+  selector:
+    app: frontend
+  ports:
+  - port: 4567
+    targetPort: 4567
+  type: ClusterIP

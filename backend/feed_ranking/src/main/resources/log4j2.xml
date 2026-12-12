@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration>
+  <Loggers> 
+  <!-- stop spark from printing out all the info-->
+    <Logger name="org.apache.spark" level="WARN"/>
+  </Loggers>
+</Configuration>

@@ -1,0 +1,34 @@
+.idea/
+.vscode/
+.vscode-test/
+.dynamodb/
+aws.credentials
+**/node_modules/
+**/target/
+**/classes/
+**/.DS_Store
+**/*.code-workspace
+.cache/
+.ssh/
+
+# facial matching ChromaDB
+models/*
+face_chroma_db/*
+data/*
+
+# testing pycache
+**/__pycache__/
+**/.pytest_cache/
+
+# secrets: copy env.example / kafka/.env.example and fill in locally
+/env
+*.env
+*.pem
+nets2120_tunnel
+
+# generated output
+test_results.json
+backend/feed_ranking/*.csv
+
+# local tools
+kubectl.exe

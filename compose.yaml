@@ -1,0 +1,49 @@
+services:
+  chromadb:
+    build:
+      context: ./chroma_db
+    container_name: chromadb
+    ports:
+      - "8005:8005"
+    env_file: "env"
+
+  # kafka:
+  #   build:
+  #     context: ./kafka
+  #   container_name: kafka
+  #   ports:
+  #     - "9093:9093"
+  #     - "9092:9092"
+  #   env_file: "env"
+
+
+  backend:
+    build:
+      context: ./backend
+    container_name: backend
+    depends_on:
+      - chromadb
+      # - kafka
+    ports:
+      # - "8000:8000"
+      # - "80:80"
+      # - "8088:8088"
+      - "8080:8080"
+      # - "8998:8998"
+      - "4000:4000"
+    env_file: "env"
+    volumes:
+      - ./backend/feed_ranking:/feed_ranking
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: frontend
+    depends_on:
+      - backend
+    ports:
+      - "4567:4567"
+    volumes:
+      - ./frontend:/src # <-- mount local frontend directory into container
+      - /app/node_modules # <-- prevent overwriting node_modules
+    env_file: "env"
